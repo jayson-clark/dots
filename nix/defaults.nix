@@ -23,7 +23,11 @@
     };
 
     # Clicking the desktop belongs to the desk, not to "show desktop".
-    WindowManager.EnableStandardClickToShowDesktop = false;
+    WindowManager = {
+      EnableStandardClickToShowDesktop = false;
+      # The desk takes the place of desktop widgets.
+      StandardHideWidgets = true;
+    };
 
     finder = {
       AppleShowAllFiles = true;

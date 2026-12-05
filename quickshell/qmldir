@@ -1,0 +1,10 @@
+singleton Theme 1.0 Theme.qml
+singleton ShellState 1.0 ShellState.qml
+singleton Rift 1.0 Rift.qml
+singleton Notices 1.0 Notices.qml
+singleton Panels 1.0 Panels.qml
+singleton Shortcuts 1.0 Shortcuts.qml
+Desk 1.0 Desk.qml
+TopLine 1.0 TopLine.qml
+Launcher 1.0 Launcher.qml
+Lock 1.0 Lock.qml
