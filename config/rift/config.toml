@@ -1,0 +1,144 @@
+[settings]
+# As under Sway, where animation_duration_ms is 0: windows are where they go at once.
+animate = false
+animation_duration = 0.24
+animation_fps = 0.0
+animation_easing = "ease_out_cubic"
+default_disable = false
+focus_follows_mouse = false
+mouse_follows_focus = false
+mouse_hides_on_focus = false
+auto_switch_workspace_on_activation = true
+auto_focus_blacklist = []
+run_on_start = []
+hot_reload = true
+
+[settings.layout]
+mode = "traditional"
+window_insertion_point = "next_to_selection"
+exit_fullscreen_on_move_focus = false
+
+[settings.layout.traditional]
+equalize_nodes = true
+
+# The desk shell's top line sits below windows, and macOS cannot reserve screen
+# space for it, so the outer gap does: the line's height plus the inner gap.
+[settings.layout.gaps.outer]
+top = 46
+left = 12
+bottom = 12
+right = 12
+
+[settings.layout.gaps.inner]
+horizontal = 12
+vertical = 12
+
+[settings.ui.mission_control]
+enabled = false
+
+[settings.ui.menu_bar]
+enabled = false
+
+[settings.ui.stack_line]
+enabled = false
+
+# Three fingers across the trackpad go to the next or last desk that has
+# something on it, as they would between Spaces.
+[settings.gestures]
+enabled = true
+fingers = 3
+skip_empty = true
+consume_dock_swipe = true
+haptics_enabled = true
+haptic_pattern = "alignment"
+
+# Held, these let a window be dragged from anywhere inside it: onto another to
+# change places with it, onto an edge to go in on that side. Command alone would
+# take Command-clicks away from applications.
+[settings.drag_drop]
+enabled = true
+modifier = "Ctrl + Meta"
+action1 = "move"
+drop_action = "swap"
+preview = true
+
+
+[virtual_workspaces]
+mode = "global"
+enabled = true
+default_workspace_count = 10
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+restore_windows_to_active_workspace = false
+workspace_auto_back_and_forth = true
+prevent_wrapping = false
+reapply_app_rules_on_title_change = false
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+
+[modifier_combinations]
+send = "Meta + Shift"
+hold = "Meta + Ctrl"
+
+# Command is the modifier. Where Command
+# and a key already mean something everywhere on macOS (copy, paste, find,
+# select all, reload), Control is held as well. Option is left alone: tmux
+# and the editor have it.
+[keys]
+"Meta + Enter" = { exec = ["/usr/bin/osascript", "-e", "tell application \"Terminal\" to do script \"\"", "-e", "tell application \"Terminal\" to activate"] }
+
+"Meta + H" = { move_focus = "left" }
+"Meta + J" = { move_focus = "down" }
+"Meta + K" = { move_focus = "up" }
+"Meta + L" = { move_focus = "right" }
+
+"send + H" = { move_node = "left" }
+"send + J" = { move_node = "down" }
+"send + K" = { move_node = "up" }
+"send + L" = { move_node = "right" }
+
+"hold + A" = "ascend"
+"hold + Shift + A" = "descend"
+
+"hold + B" = "toggle_orientation"
+"hold + V" = "toggle_orientation"
+
+"hold + F" = "toggle_fullscreen_within_gaps"
+
+"send + Space" = "toggle_window_floating"
+
+"Meta + 1" = { switch_to_workspace = 0 }
+"Meta + 2" = { switch_to_workspace = 1 }
+"Meta + 3" = { switch_to_workspace = 2 }
+"Meta + 4" = { switch_to_workspace = 3 }
+"Meta + 5" = { switch_to_workspace = 4 }
+"Meta + 6" = { switch_to_workspace = 5 }
+"Meta + 7" = { switch_to_workspace = 6 }
+"Meta + 8" = { switch_to_workspace = 7 }
+"Meta + 9" = { switch_to_workspace = 8 }
+"Meta + 0" = { switch_to_workspace = 9 }
+
+"send + 1" = { move_window_to_workspace = { workspace = 0, follow = true } }
+"send + 2" = { move_window_to_workspace = { workspace = 1, follow = true } }
+"send + 3" = { move_window_to_workspace = { workspace = 2, follow = true } }
+"send + 4" = { move_window_to_workspace = { workspace = 3, follow = true } }
+"send + 5" = { move_window_to_workspace = { workspace = 4, follow = true } }
+"send + 6" = { move_window_to_workspace = { workspace = 5, follow = true } }
+"send + 7" = { move_window_to_workspace = { workspace = 6, follow = true } }
+"send + 8" = { move_window_to_workspace = { workspace = 7, follow = true } }
+"send + 9" = { move_window_to_workspace = { workspace = 8, follow = true } }
+"send + 0" = { move_window_to_workspace = { workspace = 9, follow = true } }
+
+"send + C" = "reload_config"
+
+"hold + R" = { binding_mode = "resize" }
+
+[binding_modes.resize]
+"H" = { resize_window_shrink = "horizontal" }
+"J" = { resize_window_grow = "vertical" }
+"K" = { resize_window_shrink = "vertical" }
+"L" = { resize_window_grow = "horizontal" }
+"Enter" = { binding_mode = "default" }
+"Escape" = { binding_mode = "default" }
+"Meta + Ctrl + R" = { binding_mode = "default" }
+
