@@ -17,6 +17,10 @@ PanelWindow {
         left: true
         right: true
     }
+    // Starts under the top line: both sit on the same layer, where macOS stacks
+    // whichever was last brought forward on top, so overlapping would let a
+    // click on the desk hide the line.
+    margins.top: Theme.lineHeight
     exclusionMode: ExclusionMode.Ignore
     color: Theme.bg
     // Above desktop icons and widgets, below every window.
@@ -32,8 +36,8 @@ PanelWindow {
     readonly property bool inUse: Rift.available ? Rift.focusedDisplay === info.uuid : desk.screen === Quickshell.screens[0]
     readonly property bool focused: ShellState.deskFocus && inUse
 
-    // Window frames on this screen, in this screen's coordinates.
-    readonly property var frames: MacWindows.windows.values.map(w => w.geometry).filter(g => g.x < desk.screen.x + desk.screen.width && g.x + g.width > desk.screen.x && g.y < desk.screen.y + desk.screen.height && g.y + g.height > desk.screen.y).map(g => Qt.rect(g.x - desk.screen.x, g.y - desk.screen.y, g.width, g.height))
+    // Window frames on this screen, in the desk's coordinates.
+    readonly property var frames: MacWindows.windows.values.map(w => w.geometry).filter(g => g.x < desk.screen.x + desk.screen.width && g.x + g.width > desk.screen.x && g.y < desk.screen.y + desk.screen.height && g.y + g.height > desk.screen.y).map(g => Qt.rect(g.x - desk.screen.x, g.y - desk.screen.y - Theme.lineHeight, g.width, g.height))
 
     // Share of a rect hidden by windows, sampled on a coarse grid.
     function coverage(r): real {
@@ -57,7 +61,7 @@ PanelWindow {
     Item {
         id: left
         x: 64
-        y: Theme.lineHeight + 54
+        y: 54
         width: Math.min(660, desk.width * 0.5 - 96)
         height: desk.height - y
 
@@ -94,7 +98,7 @@ PanelWindow {
     Art {
         id: art
         x: left.x + left.width + 72
-        y: Theme.lineHeight + 40
+        y: 40
         width: desk.width - x - 40
         height: desk.height - y - 64
         piece: ShellState.art
