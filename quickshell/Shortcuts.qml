@@ -29,7 +29,7 @@ Singleton {
         onReleased: {
             ShellState.launcher = false;
             ShellState.deskFocus = false;
-            ShellState.locked = true;
+            MacSession.lock();
         }
     }
     GlobalShortcut {

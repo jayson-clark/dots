@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 
-// The desk shell: a top line and a desk on every screen, a launcher, a lock.
+// The desk shell: a top line and a desk on every screen, and a launcher.
 ShellRoot {
     Variants {
         model: Quickshell.screens
@@ -15,7 +15,6 @@ ShellRoot {
         model: Quickshell.screens
         Launcher {}
     }
-    Lock {}
 
     // Singletons are made on first use; these have work to do from the start.
     Component.onCompleted: {

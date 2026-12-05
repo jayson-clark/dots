@@ -29,7 +29,7 @@ PanelWindow {
     MacPanel.shadow: true
 
     readonly property var actions: [
-        { name: "Lock screen", kind: "action", run: () => ShellState.locked = true },
+        { name: "Lock screen", kind: "action", run: () => MacSession.lock() },
         { name: "Sleep", kind: "action", run: () => Quickshell.execDetached(["pmset", "sleepnow"]) },
         { name: "Next art", kind: "action", run: () => Shortcuts.nextArt() },
         { name: "Reload shell", kind: "action", run: () => Quickshell.reload(true) }

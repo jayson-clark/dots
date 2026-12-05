@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Macos
 import "panels"
 
 // The desk's panels, one instance each however many screens show them. The one
@@ -53,7 +54,7 @@ Singleton {
 
     // A panel in view for a moment has been looked at.
     Timer {
-        running: panels.seen && !ShellState.locked
+        running: panels.seen && !MacSession.locked
         interval: 2000
         onTriggered: panels.current.looked()
     }
