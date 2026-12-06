@@ -51,8 +51,12 @@ PanelWindow {
         return total > 0 ? hidden / total : 0;
     }
 
-    readonly property bool artShown: coverage(Qt.rect(art.x, art.y, art.width, art.height)) < 0.97 && !MacSession.locked
-    readonly property bool panelShown: coverage(Qt.rect(0, 0, 760, desk.height)) < 0.97 && !MacSession.locked
+    // Rift says at once when this screen's workspace has no windows, before the
+    // frames above catch up; then nothing covers the desk.
+    readonly property bool bare: Rift.available && Rift.desksOn(info.uuid).find(d => d.active)?.windows === 0
+
+    readonly property bool artShown: (bare || coverage(Qt.rect(art.x, art.y, art.width, art.height)) < 0.97) && !MacSession.locked
+    readonly property bool panelShown: (bare || coverage(Qt.rect(0, 0, 760, desk.height)) < 0.97) && !MacSession.locked
 
     onPanelShownChanged: Panels.report(desk.screen.name, panelShown)
     Component.onCompleted: Panels.report(desk.screen.name, panelShown)

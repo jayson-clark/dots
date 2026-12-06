@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Macos
 
 // Rift's desks, as its command line reports them. Rift announces every change
 // on its event stream; each burst of events is answered with one query.
@@ -56,6 +57,9 @@ Singleton {
                     focusedWindow: (d.windows ?? []).find(w => w.is_focused) ?? null
                 }));
         available = true;
+        // Rift has moved the windows by the time it reports; read their frames
+        // now rather than at MacWindows' next poll, so the desk does not lag.
+        MacWindows.refresh();
     }
 
     property Process query: Process {
