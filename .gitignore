@@ -1,4 +1,5 @@
 result
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/review/
+
+# Design tooling working files, kept out of the repository.
+.impeccable/
+PRODUCT.md

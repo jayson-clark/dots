@@ -1,4 +1,4 @@
-# Command line tools this person works with every day.
+# Everyday command line tools.
 { inputs, pkgs, ... }:
 {
   home-manager.users.jayson = {
