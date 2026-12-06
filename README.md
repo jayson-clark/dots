@@ -32,8 +32,8 @@ quickshell/            the desk shell (QML)
 
 Requirements: an Apple silicon Mac and [Determinate Nix](https://determinate.systems/nix/).
 
-Paths and the user name (`jayson`) are set for my machine; change them in
-`nix/system.nix`, `nix/shell.nix` and `flake.nix` for yours.
+The user name (`jayson`) and the checkout paths under `~/Documents` are set for my
+machine throughout `flake.nix` and `nix/`; change them for yours.
 
 ```sh
 git clone -b macos https://github.com/jayson-clark/quickshell ~/Documents/quickshell
