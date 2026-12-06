@@ -14,7 +14,7 @@ Panel {
         { label: "Message", width: 0 },
         { label: "", width: 60 }
     ]
-    empty: Notices.available ? "No notifications." : "macOS only shares notifications with apps given Full Disk Access. Select this panel (⌘⌃D) and press ↩ to open the setting."
+    empty: Notices.available ? "No notifications." : "macOS only shares notifications with apps given Full Disk Access. Select this panel (" + Binds.of("deskFocus") + ") and press ↩ to open the setting."
     hint: "↩ open the app · ⌫ dismiss · ⇧⌫ clear all · esc done"
 
     readonly property var list: Notices.all.slice(0, 12)

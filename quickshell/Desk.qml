@@ -116,7 +116,7 @@ PanelWindow {
             top: art.bottom
             topMargin: 18
         }
-        text: art.current.name + (art.current.life ? " · generation " + art.generation : "") + "   ⌘⌃. next"
+        text: art.current.name + (art.current.life ? " · generation " + art.generation : "") + "   " + Binds.of("nextArt") + " next"
         color: Theme.faint
         font.family: Theme.mono
         font.pixelSize: Theme.small

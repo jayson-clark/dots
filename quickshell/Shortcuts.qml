@@ -3,8 +3,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Macos
 
-// The shell's own keys. Rift has Cmd with letters and digits; the shell takes
-// Cmd+Space, Cmd+Escape, and Cmd+Ctrl with digits, D, the period and the slash.
+// What the shell's own keys do. Which keys they are is in Binds.qml. Rift has
+// Cmd with letters and digits; the shell takes Cmd+Space, Cmd+Escape, and
+// Cmd+Ctrl with digits, D, the period and the slash.
 Singleton {
     id: keys
 
@@ -18,14 +19,14 @@ Singleton {
     // Surfaces that take typing open on release: opened on press, the key's
     // release lands in the new text field and stalls macOS text input.
     GlobalShortcut {
-        sequence: "Cmd+Space"
+        sequence: Binds.shell.launcher
         onReleased: {
             ShellState.deskFocus = false;
             ShellState.launcher = !ShellState.launcher;
         }
     }
     GlobalShortcut {
-        sequence: "Cmd+Escape"
+        sequence: Binds.shell.lock
         onReleased: {
             ShellState.launcher = false;
             ShellState.deskFocus = false;
@@ -33,34 +34,34 @@ Singleton {
         }
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+D"
+        sequence: Binds.shell.deskFocus
         onPressed: {
             ShellState.launcher = false;
             ShellState.deskFocus = !ShellState.deskFocus;
         }
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+."
+        sequence: Binds.shell.nextArt
         onPressed: keys.nextArt()
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+/"
+        sequence: Binds.shell.cheatsheet
         onPressed: ShellState.cheatsheet = !ShellState.cheatsheet
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+1"
+        sequence: Binds.shell.services
         onPressed: Panels.show("services")
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+2"
+        sequence: Binds.shell.inbox
         onPressed: Panels.show("inbox")
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+3"
+        sequence: Binds.shell.repos
         onPressed: Panels.show("repos")
     }
     GlobalShortcut {
-        sequence: "Cmd+Ctrl+4"
+        sequence: Binds.shell.system
         onPressed: Panels.show("system")
     }
 }

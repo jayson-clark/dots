@@ -9,3 +9,4 @@ TopLine 1.0 TopLine.qml
 Launcher 1.0 Launcher.qml
 Cheatsheet 1.0 Cheatsheet.qml
 singleton Search 1.0 Search.qml
+singleton Binds 1.0 Binds.qml

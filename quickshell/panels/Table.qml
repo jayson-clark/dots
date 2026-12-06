@@ -125,7 +125,7 @@ Item {
             topPadding: 16
             width: parent.width
             wrapMode: Text.Wrap
-            text: table.focused ? table.panel.hint : "⌘⌃D select rows · ⌘⌃1–4 switch panel"
+            text: table.focused ? table.panel.hint : Binds.of("deskFocus") + " select rows · " + Binds.span(Binds.of("services"), Binds.of("system")) + " switch panel"
             color: Theme.dim
             font.family: Theme.sans
             font.pixelSize: 12

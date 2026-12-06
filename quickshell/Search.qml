@@ -51,9 +51,9 @@ Singleton {
 
     // Shell actions carry the shell's icon, and their key where they have one.
     readonly property var actions: [
-        { name: "Lock screen", detail: "⌘ Esc", keywords: ["lock"], run: () => MacSession.lock() },
+        { name: "Lock screen", detail: Binds.of("lock"), keywords: ["lock"], run: () => MacSession.lock() },
         { name: "Sleep", keywords: ["suspend"], run: () => Quickshell.execDetached(["pmset", "sleepnow"]) },
-        { name: "Next art", detail: "⌃⌘ Period", keywords: ["wallpaper", "desk"], run: () => Shortcuts.nextArt() },
+        { name: "Next art", detail: Binds.of("nextArt"), keywords: ["wallpaper", "desk"], run: () => Shortcuts.nextArt() },
         { name: "Reload shell", keywords: ["quickshell", "restart"], run: () => Quickshell.reload(true) }
     ].map(a => Object.assign({ kind: "action", detail: "", icon: Quickshell.iconPath(ShellState.home + "/Applications/Quickshell.app") }, a))
 
