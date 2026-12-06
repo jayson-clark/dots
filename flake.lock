@@ -67,7 +67,7 @@
         "lastModified": 1796516204,
         "narHash": "sha256-riz4/RQIuKuU4Xv9ZKIBJaAlhXmX0e7WWkjypAaZL8Y=",
         "ref": "macos",
-        "rev": "627933c29bf1cbad1448be00606567537af32c40",
+        "rev": "4451af1aca66acfbbfe2b90d4a8e2693285ebe58",
         "revCount": 905,
         "type": "git",
         "url": "file:///Users/jayson/Documents/quickshell"
