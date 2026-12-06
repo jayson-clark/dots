@@ -67,6 +67,7 @@ alone it is Esc. Hold it while dragging to move a window from anywhere in it.
 | ⌘⇧ H J K L | Move the window |
 | ⌘ 1–0 | Go to workspace 1–10 |
 | ⌘⇧ 1–0 | Send the window to workspace 1–10 |
+| ⌘ Caps 1–0 | Go to the Rex window, then Rex session 1–10 |
 | ⌘⇧ Space | Float or tile the window |
 | ⌃⌘ F | Fullscreen |
 | ⌃⌘ R | Resize mode (H J K L, Esc to leave) |

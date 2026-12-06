@@ -12,6 +12,34 @@
       "complex_modifications": {
         "rules": [
           {
+            "description": "Command + Caps Lock: held is Command+Control+Option (Rex sessions)",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "caps_lock",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ],
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_command",
+                    "modifiers": [
+                      "left_control",
+                      "left_option"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "description": "Caps Lock: held is Command+Control, tapped is Escape",
             "manipulators": [
               {

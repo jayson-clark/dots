@@ -134,6 +134,19 @@ hold = "Meta + Ctrl"
 
 "send + C" = "reload_config"
 
+# ⌘ + Caps Lock (Karabiner sends ⌥⌃⌘) and a digit: go to the Rex window,
+# wherever it is, and to that Rex session in it.
+"Meta + Ctrl + Alt + 1" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 1"] }
+"Meta + Ctrl + Alt + 2" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 2"] }
+"Meta + Ctrl + Alt + 3" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 3"] }
+"Meta + Ctrl + Alt + 4" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 4"] }
+"Meta + Ctrl + Alt + 5" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 5"] }
+"Meta + Ctrl + Alt + 6" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 6"] }
+"Meta + Ctrl + Alt + 7" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 7"] }
+"Meta + Ctrl + Alt + 8" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 8"] }
+"Meta + Ctrl + Alt + 9" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 9"] }
+"Meta + Ctrl + Alt + 0" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/rex-session.sh\" 0"] }
+
 # Restart the desk shell (it reloads on its own when its files change; this is
 # for when it has stopped), and rebuild the system in a terminal, where sudo
 # can ask for Touch ID. Rift runs these, so they work with the shell down.
