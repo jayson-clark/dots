@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796516204,
-        "narHash": "sha256-riz4/RQIuKuU4Xv9ZKIBJaAlhXmX0e7WWkjypAaZL8Y=",
+        "lastModified": 1796523113,
+        "narHash": "sha256-3vF4k+eSEGQ1xVJr6rRTH/Xf7RSKn9v+KQFRp+T9wiM=",
         "ref": "macos",
-        "rev": "4451af1aca66acfbbfe2b90d4a8e2693285ebe58",
-        "revCount": 905,
+        "rev": "049b5be68cf21e2adaaeb0cd273da514d5532e3b",
+        "revCount": 906,
         "type": "git",
         "url": "file:///Users/jayson/Documents/quickshell"
       },

@@ -1,5 +1,5 @@
 # What would otherwise be clicked through in System Settings.
-{ ... }:
+{ user, ... }:
 {
   system.defaults = {
     NSGlobalDomain = {
@@ -44,9 +44,9 @@
 
   system.activationScripts.postActivation.text = ''
     # Frees Cmd+Space (symbolic hotkey 64) from Spotlight for the shell's launcher.
-    sudo -u jayson /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+    sudo -u ${user} /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
       '<dict><key>enabled</key><false/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array></dict></dict>'
-    sudo -u jayson /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-    sudo -u jayson mkdir -p /Users/jayson/Pictures/Screenshots
+    sudo -u ${user} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+    sudo -u ${user} mkdir -p /Users/${user}/Pictures/Screenshots
   '';
 }

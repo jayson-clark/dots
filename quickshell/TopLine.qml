@@ -5,11 +5,12 @@ import Quickshell.Networking
 
 // The one line across the top of each screen: desks and the focused app on the
 // left, what needs you and the time on the right. It sits under windows; Rift's
-// outer gap keeps them clear of it.
+// outer gap keeps them clear of it. It steps aside while the menu bar shows.
 PanelWindow {
     id: line
     required property var modelData
     screen: modelData
+    visible: !info.menuBarShown
 
     anchors {
         top: true
@@ -29,6 +30,15 @@ PanelWindow {
     // Keep content clear of the camera housing on notched screens.
     readonly property real leftLimit: info.hasNotch ? info.notch.x - 16 : width / 2
     readonly property real rightStart: info.hasNotch ? info.notch.x + info.notch.width + 16 : width / 2
+
+    // Rift places windows one gap below the line on this screen.
+    readonly property string reserve: info.uuid === "" ? "" : info.uuid + "@" + info.visibleArea.y
+    onReserveChanged: tellRift()
+    Component.onCompleted: tellRift()
+    function tellRift(): void {
+        if (reserve !== "")
+            Rift.reserveTop(info.uuid, info.visibleArea.y);
+    }
 
     readonly property var desks: Rift.desksOn(info.uuid)
     readonly property var front: MacApps.frontmost

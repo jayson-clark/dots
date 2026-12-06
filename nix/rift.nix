@@ -1,6 +1,6 @@
 # Rift, the tiling window manager. Homebrew installs it, because macOS grants
 # Accessibility to an app at a stable path; a launchd agent keeps it running.
-{ ... }:
+{ user, ... }:
 {
   homebrew = {
     taps = [ "acsandmann/tap" ];
@@ -14,7 +14,7 @@
     fi
   '';
 
-  home-manager.users.jayson =
+  home-manager.users.${user} =
     { config, ... }:
     {
       xdg.configFile."rift/config.toml".source = ../config/rift/config.toml;

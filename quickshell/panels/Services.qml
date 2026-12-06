@@ -62,7 +62,7 @@ Panel {
         } else if (kind === "primary" && !s.gone && s.port !== "-") {
             Quickshell.execDetached(["open", "http://localhost:" + s.port]);
         } else if (kind === "secondary" && s.cwd) {
-            Quickshell.execDetached(["osascript", "-e", 'tell application "Terminal" to do script "cd " & quoted form of "' + s.cwd + '"', "-e", 'tell application "Terminal" to activate']);
+            Quickshell.execDetached(["/bin/sh", Qt.resolvedUrl("../scripts/terminal.sh").toString().replace("file://", ""), s.cwd]);
         }
     }
 

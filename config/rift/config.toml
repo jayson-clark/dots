@@ -23,6 +23,9 @@ equalize_nodes = true
 
 # The desk shell's top line sits below windows, and macOS cannot reserve screen
 # space for it, so the outer gap does: the line's height plus the inner gap.
+# Rift measures from below any space macOS keeps for the menu bar, as a notched
+# screen does even while it hides, so the shell (Rift.qml) sets each screen's
+# top gap for the space it keeps. This is what screens get until it does.
 [settings.layout.gaps.outer]
 top = 46
 left = 12
@@ -85,7 +88,7 @@ hold = "Meta + Ctrl"
 # select all, reload), Control is held as well. Option is left alone: tmux
 # and the editor have it.
 [keys]
-"Meta + Enter" = { exec = ["/usr/bin/osascript", "-e", "tell application \"Terminal\" to do script \"\"", "-e", "tell application \"Terminal\" to activate"] }
+"Meta + Enter" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/terminal.sh\""] }
 
 "Meta + H" = { move_focus = "left" }
 "Meta + J" = { move_focus = "down" }
@@ -130,6 +133,12 @@ hold = "Meta + Ctrl"
 "send + 0" = { move_window_to_workspace = { workspace = 9, follow = true } }
 
 "send + C" = "reload_config"
+
+# Restart the desk shell (it reloads on its own when its files change; this is
+# for when it has stopped), and rebuild the system in a terminal, where sudo
+# can ask for Touch ID. Rift runs these, so they work with the shell down.
+"hold + S" = { exec = ["/bin/sh", "-c", "launchctl kickstart -k gui/$(id -u)/org.nix-community.home.quickshell"] }
+"hold + Shift + S" = { exec = ["/bin/sh", "-c", "exec \"$HOME/Documents/dots/quickshell/scripts/terminal.sh\" \"$HOME/Documents/dots\" 'sudo /run/current-system/sw/bin/darwin-rebuild switch --flake .#mac'"] }
 
 "hold + R" = { binding_mode = "resize" }
 

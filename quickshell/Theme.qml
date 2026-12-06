@@ -14,6 +14,8 @@ QtObject {
     readonly property string mono: "Geist Mono"
 
     readonly property int lineHeight: 34
+    // Rift's gaps around and between windows; config/rift/config.toml agrees.
+    readonly property int gap: 12
     readonly property int text: 13
     readonly property int small: 11
 }

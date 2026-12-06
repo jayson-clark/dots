@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Macos
 
 // The shell's own keys. Rift has Cmd with letters and digits; the shell takes
-// Cmd+Space, Cmd+Escape, and Cmd+Ctrl with digits, D and the period.
+// Cmd+Space, Cmd+Escape, and Cmd+Ctrl with digits, D, the period and the slash.
 Singleton {
     id: keys
 
@@ -42,6 +42,10 @@ Singleton {
     GlobalShortcut {
         sequence: "Cmd+Ctrl+."
         onPressed: keys.nextArt()
+    }
+    GlobalShortcut {
+        sequence: "Cmd+Ctrl+/"
+        onPressed: ShellState.cheatsheet = !ShellState.cheatsheet
     }
     GlobalShortcut {
         sequence: "Cmd+Ctrl+1"

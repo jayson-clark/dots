@@ -76,7 +76,7 @@ Panel {
         if (kind === "secondary")
             Quickshell.execDetached(["open", r.path]);
         else if (kind === "primary")
-            Quickshell.execDetached(["osascript", "-e", 'tell application "Terminal" to do script "cd " & quoted form of "' + r.path + '"', "-e", 'tell application "Terminal" to activate']);
+            Quickshell.execDetached(["/bin/sh", Qt.resolvedUrl("../scripts/terminal.sh").toString().replace("file://", ""), r.path]);
     }
 
     property Process probe: Process {

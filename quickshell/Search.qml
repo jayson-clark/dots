@@ -46,11 +46,7 @@ Singleton {
     }
 
     function terminalAt(path: string): void {
-        const script = 'tell application "Terminal" to do script "cd " & quoted form of (system attribute "QS_DIR")';
-        Quickshell.execDetached({
-            command: ["osascript", "-e", script, "-e", 'tell application "Terminal" to activate'],
-            environment: { QS_DIR: path }
-        });
+        Quickshell.execDetached(["/bin/sh", Qt.resolvedUrl("scripts/terminal.sh").toString().replace("file://", ""), path]);
     }
 
     // Shell actions carry the shell's icon, and their key where they have one.

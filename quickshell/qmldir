@@ -7,4 +7,5 @@ singleton Shortcuts 1.0 Shortcuts.qml
 Desk 1.0 Desk.qml
 TopLine 1.0 TopLine.qml
 Launcher 1.0 Launcher.qml
+Cheatsheet 1.0 Cheatsheet.qml
 singleton Search 1.0 Search.qml

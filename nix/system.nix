@@ -1,8 +1,5 @@
 # The machine itself: Nix, the one user, Homebrew, and the tools the shell calls.
-{ inputs, pkgs, ... }:
-let
-  user = "jayson";
-in
+{ inputs, pkgs, user, ... }:
 {
   imports = [ inputs.home-manager.darwinModules.home-manager ];
 

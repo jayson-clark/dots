@@ -19,6 +19,28 @@ Singleton {
         return desks.filter(d => d.display === uuid);
     }
 
+    // Rift measures its outer gap from below the space macOS keeps for the menu
+    // bar, which a notched screen keeps even while the menu bar hides. So each
+    // top line gives the space its screen keeps, and the screen gets a top gap
+    // that puts windows one gap below the line. Rift forgets these when it
+    // restarts, so they are given again whenever it comes back.
+    property var reserved: ({})
+
+    function reserveTop(uuid: string, kept: real): void {
+        reserved[uuid] = kept;
+        setGaps(uuid);
+    }
+
+    function setGaps(uuid: string): void {
+        const outer = {
+            top: Math.max(0, Theme.lineHeight + Theme.gap - reserved[uuid]),
+            left: Theme.gap,
+            bottom: Theme.gap,
+            right: Theme.gap
+        };
+        Quickshell.execDetached(["rift-cli", "execute", "config", "set", "settings.layout.gaps.per_display." + uuid + ".outer", JSON.stringify(outer)]);
+    }
+
     function goTo(index: int): void {
         Quickshell.execDetached(["rift-cli", "execute", "workspace", "switch", String(index)]);
     }
@@ -76,6 +98,8 @@ Singleton {
         onTriggered: {
             rift.events.running = true;
             rift.query.running = true;
+            for (const uuid in rift.reserved)
+                rift.setGaps(uuid);
         }
     }
 

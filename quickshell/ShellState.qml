@@ -14,6 +14,7 @@ Singleton {
     // Keyboard focus is in the desk panel (rows can be picked and acted on).
     property bool deskFocus: false
     property bool launcher: false
+    property bool cheatsheet: false
 
     // Notification ids already seen in the inbox, and ones dismissed from it.
     property alias seen: saved.seen

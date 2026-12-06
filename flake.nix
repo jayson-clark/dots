@@ -26,10 +26,15 @@
 
   outputs =
     inputs@{ nix-darwin, nixpkgs, ... }:
+    let
+      # The one user account. install.sh rewrites this line, and the path in the
+      # quickshell input above, when the Mac's account has another name.
+      user = "jayson";
+    in
     {
       # `sudo darwin-rebuild switch --flake .#mac`
       darwinConfigurations.mac = nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs user; };
         modules = [
           ./nix/system.nix
           ./nix/defaults.nix
@@ -37,6 +42,7 @@
           ./nix/rift.nix
           ./nix/shell.nix
           ./nix/tools.nix
+          ./nix/keyboard.nix
         ];
       };
 
