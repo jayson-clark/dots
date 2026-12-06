@@ -4,7 +4,7 @@ import QtQuick
 // The desk's tokens. Signal red is spent only on what needs you: a crash, an
 // unseen notice, a failing build, the active desk.
 QtObject {
-    readonly property color bg: "#0b0b0a"
+    readonly property color bg: "#000000"
     readonly property color fg: "#e6e1d5"
     readonly property color dim: "#6f6b63"
     readonly property color faint: "#262521"

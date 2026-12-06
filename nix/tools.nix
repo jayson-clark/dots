@@ -1,7 +1,7 @@
 # Everyday command line tools.
 { inputs, pkgs, user, ... }:
 {
-  home-manager.users.${user} = {
+  home-manager.users.${user} = { lib, ... }: {
     imports = [ inputs.rex.homeModules.default ];
 
     # Rex: installs the command, its terminfo entry, and an ssh guard so remote
@@ -20,7 +20,8 @@
       "rex.client.remoteControl" = true;
 
       "Workspace.appearance" = "dark";
-      "Workspace.darkThemeID" = "charcoal-atelier";
+      # Charcoal Atelier on a black background, from ../config/rex/themes.json.
+      "Workspace.darkThemeID" = "custom-7890C2C7-569D-46D6-BF9D-4B6D11618190";
       "Workspace.lightThemeID" = "merino-light";
       "Workspace.interfaceStyle" = "blendTheme";
       "Workspace.appIcon" = "spook";
@@ -29,6 +30,15 @@
       "Workspace.tabStyle" = "horizontal";
       "Workspace.tabIconTintMode" = "off";
     };
+
+    # Rex keeps its imported themes as one JSON blob of data type, which
+    # `defaults import` above cannot write, so it is written here. It replaces
+    # any theme imported in Rex's Settings window: to keep one, copy the
+    # decoded Workspace.customThemes into ../config/rex/themes.json.
+    home.activation.rexThemes = lib.hm.dag.entryAfter [ "setDarwinDefaults" ] ''
+      run /usr/bin/defaults write com.superlogical.rex Workspace.customThemes \
+        -data "$(/usr/bin/xxd -p ${../config/rex/themes.json} | tr -d '\n')"
+    '';
 
     home.packages = [ pkgs.claude-code ];
 
